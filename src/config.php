@@ -38,11 +38,11 @@ $net_name="Libera IdleRPG";
 // is http://jotun.ultrazone.org/g7/, so it's "/g7/"
 $BASEURL="/";
 
-// width-wise dimension of your map file
-$mapx = 500;
+// on-screen size of the map frame, in pixels. The image is scaled into this box.
+$mapx = 768;
 
-// length-wise dimension of your map file
-$mapy = 500;
+// on-screen height of the map frame, in pixels
+$mapy = 768;
 
 // size of crosses for players and items on world map
 $crosssize = 3;
