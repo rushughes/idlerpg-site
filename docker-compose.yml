@@ -1,0 +1,16 @@
+services:
+  web:
+    image: php:8.4-cli
+    working_dir: /tmp
+    # short_open_tag matches pages that still use short tags.
+    # The hit counter writes beside the site tree, outside the read-only mount.
+    # Game files mount at /config, which is where the example config.php reads them.
+    command:
+      - sh
+      - -c
+      - mkdir -p /var/www/site && touch /var/www/site/hits.db && exec php -d short_open_tag=1 -S 0.0.0.0:8080 -t /var/www/site/src /var/www/site/src/router.php
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./src:/var/www/site/src:ro
+      - ./data:/config:ro

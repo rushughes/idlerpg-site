@@ -3,34 +3,37 @@
     include("commonfunctions.php");
     $irpg_page_title = "Player Info";
     include("header.php");
+
+    $players = irpg_load_players($irpg_db);
+    usort($players, function ($a, $b) {
+        if ($a['level'] === $b['level']) return $a['secs'] <=> $b['secs'];
+        return $b['level'] <=> $a['level'];
+    });
 ?>
 
-  <h2>Pick a player to view</h2>
-  <p class="small">[gray=offline]</p>
-  <ol>
+  <h1>Roster</h1>
+<?php if (!count($players)) { ?>
+  <p>No characters are loaded.</p>
+<?php } else { ?>
+  <div class="roster">
+    <div class="roster-head">
+      <span></span>
+      <span>Character</span>
+      <span>Item power</span>
+    </div>
 <?php
-    $file = file($irpg_db);
-    unset($file[0]);
-    usort($file, 'cmp_level_desc');
-    foreach ($file as $line) {
-        list($user,,,$level,$class,$secs,,,$online) = explode("\t",trim($line));
-
-        $class = htmlentities($class);
-        $next_level = duration($secs);
-
-        print "    <li".(!$online?" class=\"offline\"":"")."><a".
-              (!$online?" class=\"offline\"":"").
-              " href=\"playerview.php?player=".urlencode($user).
-              "\">".htmlentities($user).
-              "</a>, the level $level $class. Next level in $next_level.</li>\n";
-
+    foreach ($players as $player) {
+        $online = $player['online'] ? true : false;
+        $href = "playerview.php?player=".urlencode($player['user']);
+        echo "    <a class=\"roster-row".($online ? "" : " offline")."\" href=\"".htmlentities($href)."\">\n";
+        echo "      <span class=\"presence".($online ? " online" : "")."\"><i></i></span>\n";
+        echo "      <span class=\"roster-who\"><span class=\"roster-name\">".htmlentities($player['user'])."</span>";
+        echo " <span class=\"roster-class\">level ".intval($player['level'])." ".htmlentities($player['class'])."</span></span>\n";
+        echo "      <span class=\"roster-power\">".intval($player['sum'])."</span>\n";
+        echo "    </a>\n";
     }
 ?>
-  </ol>
-  <p>For a script to view player stats from a terminal, try <a
-  href="idlerpg-adv.txt">this</a> perl script by
-  <a href="mailto:daxxar@mental.mine.nu">daxxar</a>.</p>
-
-  <p>See player stats in <a href="db.php">table format</a>.</p>
+  </div>
+<?php } ?>
 
 <?php include("footer.php")?>
