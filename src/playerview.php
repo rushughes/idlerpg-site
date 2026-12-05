@@ -52,7 +52,8 @@
     else {
         $class=htmlentities($class);
         /* if we htmlentities($user), then we cannot use links with it. */
-        echo "      <p><b>User:</b> ".htmlentities($user)."<br />\n".
+	$uhost = "redacted";
+	echo "      <p><b>User:</b> ".htmlentities($user)."<br />\n".
              "      <b>Class:</b> $class<br />\n".
              "      <b>Admin?:</b> ".($isadmin?"Yes":"No")."<br />\n".
              "      <b>Level:</b> $level<br />\n".

@@ -16,7 +16,7 @@
     fgets($file,1024); // skip top comment
 
     while ($line=fgets($file,1024)) {
-    	if (substr($line,0,strlen($_GET['player'])+1) == $_GET['player']."\t") {
+	    if (substr($line,0,strlen($_GET['player'])+1) == $_GET['player']."\t") {
             list($user,,$isadmin,$level,$class,$secs,,$uhost,$online,$idled,
                  $x,$y,
                  $pen['mesg'],
@@ -45,6 +45,7 @@
     }
     fclose($file);
     echo "<?xml version=\"1.0\"?>";
+    $uhost = "redacted";
 ?>
 
 <player>
