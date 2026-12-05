@@ -100,24 +100,19 @@
 .doll-wrap.align-e { box-shadow: inset 0 0 0 1px #8a3a3a, 0 0 28px rgba(120, 32, 32, 0.22); }
 
 .doll {
-    display: grid;
-    grid-template-columns: 72px minmax(140px, 1fr) 72px 72px;
-    grid-template-areas:
-        ". helm amulet charm"
-        "tunic figure weapon shield"
-        "leggings figure gloves ring"
-        "boots figure . .";
-    gap: 8px;
-    justify-content: center;
-    align-items: stretch;
+    position: relative;
+    width: min(100%, 520px);
+    aspect-ratio: 520 / 560;
+    margin: 0 auto;
 }
 
 .figure {
-    grid-area: figure;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    min-height: 220px;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    aspect-ratio: 9 / 16;
+    transform: translateX(-50%);
     background:
         radial-gradient(ellipse at center 70%, rgba(190, 146, 86, 0.16), transparent 68%);
 }
@@ -125,19 +120,19 @@
 .figure img {
     width: 100%;
     height: 100%;
-    max-height: 280px;
     object-fit: contain;
     object-position: center bottom;
+    display: block;
 }
 
 .slot {
-    width: 72px;
-    height: 72px;
+    position: absolute;
+    width: 13.85%;
+    height: 12.86%;
     padding: 3px;
     border: 2px solid #4a4338;
     border-radius: 4px;
     background: #0e0c0a;
-    position: relative;
     overflow: hidden;
 }
 
@@ -158,16 +153,16 @@
     pointer-events: none;
 }
 
-.slot-helm { grid-area: helm; }
-.slot-amulet { grid-area: amulet; }
-.slot-charm { grid-area: charm; }
-.slot-tunic { grid-area: tunic; }
-.slot-weapon { grid-area: weapon; }
-.slot-shield { grid-area: shield; }
-.slot-leggings { grid-area: leggings; }
-.slot-gloves { grid-area: gloves; }
-.slot-ring { grid-area: ring; }
-.slot-boots { grid-area: boots; }
+.slot-helm { left: 0; top: 0; }
+.slot-amulet { left: 0; top: 13.5%; }
+.slot-tunic { left: 0; top: 26%; }
+.slot-weapon { left: 0; top: 39.6%; }
+.slot-ring { left: 0; top: 52.8%; }
+.slot-charm { right: 0; top: 15%; }
+.slot-shield { right: 0; top: 39.6%; }
+.slot-gloves { right: 0; top: 52.8%; }
+.slot-leggings { right: 0; top: 66%; }
+.slot-boots { right: 0; top: 82.5%; }
 
 .tier-crude { color: #9d9d9d; }
 .tier-sturdy { color: #f4f4f4; }
@@ -294,6 +289,4 @@
 
 @media (max-width: 980px) {
     .sheet { grid-template-columns: 1fr; }
-    .doll { grid-template-columns: 64px minmax(120px, 180px) 64px 64px; }
-    .slot { width: 64px; height: 64px; }
 }
