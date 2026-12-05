@@ -5,7 +5,7 @@ include("header.php");
 ?>
 
 <h1>World Map</h1>
-<p>[offline users are red, online users are blue, normal items are orange, unique items are yellow]</p>
+<p class="map-note">Offline players are red, online players are blue, normal items are orange, and unique items are yellow.</p>
 
 
 <div id="map">

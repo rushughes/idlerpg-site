@@ -6,7 +6,7 @@ $irpg_page_title = "Contact";
 
 include("header.php");
 
-    if ($_POST['from'] && $_POST['text']) {
+    if (!empty($_POST['from']) && !empty($_POST['text'])) {
         mail($admin_email,"IRPG: ".$_POST['from'],
              "Name: ".$_POST['name']."\nE-mail: ".$_POST['from']."\n\n".
              $_POST['text'],"From: ".$_POST['from']."\r\n");
@@ -14,30 +14,14 @@ include("header.php");
     }
     else {
         echo('
-        <form method="post" action="contact.php">
-            <div class="form-group row">
-              <label class="col-sm-2 form-control-label" for="from">Your e-mail address</label>
-              <div class="col-sm-10">
-                <input type="text" size="20" maxlength="50" name="from" id="from" />
-              </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-sm-2 form-control-label" for="name">Your name</label>
-              <div class="col-sm-10">
-                <input type="text" size="20" maxlength="50" name="name" id="name" />
-              </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-sm-2 form-control-label" for="text">Your Message</label>
-              <div class="col-sm-10">
-                <textarea name="text" rows="6" cols="44"></textarea><br />
-              </div>
-            </div>
-            <div class="form-group row">
-              <div>
-              <input type="submit" value="Send" />
-              </div>
-            </div>
+        <form method="post" action="contact.php" class="contact-form">
+            <label for="from">Your e-mail address</label>
+            <input type="text" size="20" maxlength="50" name="from" id="from" />
+            <label for="name">Your name</label>
+            <input type="text" size="20" maxlength="50" name="name" id="name" />
+            <label for="text">Your Message</label>
+            <textarea name="text" id="text" rows="6" cols="44"></textarea>
+            <input type="submit" value="Send" />
         </form>
 ');
     }

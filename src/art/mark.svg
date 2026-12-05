@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IdleRPG">
+  <circle cx="32" cy="32" r="30" fill="#16130f"/>
+  <circle cx="32" cy="32" r="28.5" fill="none" stroke="#be9256" stroke-width="1.75"/>
+  <path fill="#e4d5a0" d="M32 7 L38 17 L35.2 39 L28.8 39 L26 17 Z"/>
+  <path fill="none" stroke="#16130f" stroke-width="1.6" stroke-linejoin="round" d="M29.4 20.5 H34.6 L32 24.2 L29.4 20.5 M29.4 28 H34.6 L32 24.2"/>
+  <rect x="17" y="38.5" width="30" height="3.5" rx="1" fill="#be9256"/>
+  <rect x="29.5" y="42" width="5" height="9" rx="1" fill="#be9256"/>
+  <circle cx="32" cy="54" r="3.1" fill="#e4d5a0"/>
+</svg>

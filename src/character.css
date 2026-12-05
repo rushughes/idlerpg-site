@@ -17,6 +17,7 @@
 .sheet-name {
     font-family: Cinzel, Georgia, serif;
     font-weight: 700;
+    font-size: 2.5rem;
     margin: 0.15rem 0 0;
 }
 
@@ -285,6 +286,217 @@
     font-family: Cinzel, Georgia, serif;
     color: #e4d5a0;
     font-size: 1.15rem;
+}
+
+body {
+    background: #0e0c0a;
+    color: #d9cbb8;
+}
+
+.site-header,
+.site-footer {
+    background: #16130f;
+}
+
+.site-header {
+    border-bottom: 1px solid #be9256;
+    padding: 0.85rem 0;
+}
+
+.site-footer {
+    border-top: 1px solid #be9256;
+    color: #9a8d7c;
+    padding: 1rem 0;
+}
+
+.site-footer a {
+    color: #e4d5a0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #e4d5a0;
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: #e4d5a0;
+}
+
+.brand-name {
+    font-family: Cinzel, Georgia, serif;
+    font-weight: 700;
+    font-size: 1.45rem;
+    letter-spacing: 0.04em;
+}
+
+.site-nav {
+    gap: 0.35rem 1rem;
+}
+
+.site-nav .nav-link {
+    color: #9a8d7c;
+    background: transparent;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    padding: 0.35rem 0;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus,
+.site-nav .nav-link.active {
+    color: #e4d5a0;
+    background: transparent;
+}
+
+.site-nav .nav-link.active {
+    box-shadow: inset 0 -1px 0 #be9256;
+}
+
+.site-main {
+    padding: 2rem 0 3rem;
+}
+
+main h1,
+main h2,
+main h3 {
+    font-family: Cinzel, Georgia, serif;
+    font-weight: 700;
+    color: #e4d5a0;
+}
+
+main h1 { font-size: 2rem; margin: 0 0 0.8rem; }
+main h2 { font-size: 1.35rem; margin: 1.6rem 0 0.6rem; color: #d9cbb8; }
+main p { color: #d9cbb8; }
+
+main a,
+a.link-secondary {
+    color: #e4d5a0;
+    text-decoration-color: rgba(190, 146, 86, 0.55);
+}
+
+main a:hover,
+a.link-secondary:hover {
+    color: #f3e7c4;
+}
+
+main code {
+    display: block;
+    background: #16130f;
+    border: 1px solid #3a3228;
+    border-radius: 6px;
+    color: #e4d5a0;
+    padding: 0.65rem 0.85rem;
+    margin: 0.4rem 0 0.8rem;
+    white-space: pre-wrap;
+}
+
+main table,
+main table.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #16130f;
+    color: #d9cbb8;
+    border: 1px solid #3a3228;
+    margin: 0.6rem 0 1rem;
+    --bs-table-bg: #16130f;
+    --bs-table-accent-bg: transparent;
+    --bs-table-color: #d9cbb8;
+    --bs-table-striped-bg: #1c1915;
+    --bs-table-striped-color: #d9cbb8;
+    --bs-table-border-color: #2a2622;
+}
+
+main table th,
+main table td,
+main table.table > :not(caption) > * > * {
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid #2a2622;
+    background-color: #16130f;
+    color: #d9cbb8;
+    box-shadow: none;
+}
+
+main table th,
+main table.table > :not(caption) > * > th {
+    color: #e4d5a0;
+    font-weight: 600;
+}
+
+main blockquote {
+    border-left: 3px solid #be9256;
+    margin: 0.6rem 0;
+    padding-left: 0.8rem;
+    color: #d9cbb8;
+}
+
+#map {
+    width: min(500px, 100%);
+    height: 500px;
+    background-color: #0e0c0a;
+    background-image: url(newmap.png);
+    border: 1px solid #3a3228;
+    border-radius: 8px;
+    overflow: auto;
+}
+
+#map img {
+    display: block;
+}
+
+.map-note {
+    color: #9a8d7c;
+    font-size: 0.92rem;
+}
+
+.contact-form {
+    display: grid;
+    max-width: 36rem;
+    gap: 0.35rem;
+}
+
+.contact-form label {
+    margin-top: 0.75rem;
+    color: #9a8d7c;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.contact-form input[type="text"],
+.contact-form textarea {
+    width: 100%;
+    background: #16130f;
+    border: 1px solid #3a3228;
+    border-radius: 4px;
+    color: #d9cbb8;
+    padding: 0.5rem 0.65rem;
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form textarea:focus {
+    outline: 1px solid #be9256;
+    border-color: #be9256;
+}
+
+.contact-form input[type="submit"] {
+    justify-self: start;
+    margin-top: 1rem;
+    background: transparent;
+    color: #e4d5a0;
+    border: 1px solid #be9256;
+    border-radius: 4px;
+    padding: 0.45rem 1.1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+.contact-form input[type="submit"]:hover {
+    background: rgba(190, 146, 86, 0.15);
 }
 
 @media (max-width: 980px) {
