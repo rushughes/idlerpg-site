@@ -12,6 +12,14 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo $BASEURL; ?>character.css">
+    <link rel="icon" href="<?php echo $BASEURL; ?>favicon.ico" sizes="48x48">
+    <link rel="icon" href="<?php echo $BASEURL; ?>art/mark.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo $BASEURL; ?>favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo $BASEURL; ?>favicon-16x16.png">
+    <link rel="apple-touch-icon" href="<?php echo $BASEURL; ?>apple-touch-icon.png">
+    <link rel="manifest" href="<?php echo $BASEURL; ?>site.webmanifest">
+    <meta name="theme-color" content="#16130f">
+    <meta name="apple-mobile-web-app-title" content="IdleRPG">
     <!--<link rel="stylesheet" type="text/css" href="g7.css" />-->
 </head>
 
