@@ -58,7 +58,7 @@
       <section class="sheet-panel doll-wrap <?php echo $alignClass; ?>">
         <div class="doll">
           <div class="figure">
-            <img src="art/hero.png" alt="">
+            <img src="<?php echo htmlentities(irpg_hero_art($player['class'])); ?>" alt="">
           </div>
 <?php
     foreach ($dollOrder as $slot) {

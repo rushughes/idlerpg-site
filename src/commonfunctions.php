@@ -203,6 +203,21 @@
         return 'art/items/'.$item['slot'].'-'.$band[$item['tier']].'.png';
     }
 
+    function irpg_class_slug($class) {
+        $slug = strtolower(trim((string)$class));
+        $slug = preg_replace('/[^a-z0-9]+/', '-', $slug);
+        return trim($slug, '-');
+    }
+
+    function irpg_hero_art($class) {
+        $slug = irpg_class_slug($class);
+        if ($slug !== '') {
+            $rel = 'art/heroes/'.$slug.'.png';
+            if (is_file(__DIR__.'/'.$rel)) return $rel;
+        }
+        return 'art/hero.png';
+    }
+
     function irpg_battle_power($sum, $alignment) {
         if ($alignment === 'e') return intval($sum * 0.9);
         if ($alignment === 'g') return intval($sum * 1.1);
