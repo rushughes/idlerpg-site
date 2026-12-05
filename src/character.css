@@ -1,9 +1,59 @@
 .popover {
     max-width: min(16rem, calc(100vw - 1.5rem));
+    background: #16130f;
+    border: 1px solid #3a3228;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 .popover-header {
+    font-family: Cinzel, Georgia, serif;
+    font-weight: 700;
+    color: #e4d5a0;
+    background: #16130f;
+    border-bottom: 1px solid #3a3228;
     white-space: normal;
+}
+
+.popover-body {
+    color: #d9cbb8;
+    background: #16130f;
+}
+
+.bs-popover-top > .popover-arrow::before,
+.bs-popover-auto[data-popper-placement^="top"] > .popover-arrow::before {
+    border-top-color: #3a3228;
+}
+.bs-popover-top > .popover-arrow::after,
+.bs-popover-auto[data-popper-placement^="top"] > .popover-arrow::after {
+    border-top-color: #16130f;
+}
+
+.bs-popover-bottom > .popover-arrow::before,
+.bs-popover-auto[data-popper-placement^="bottom"] > .popover-arrow::before {
+    border-bottom-color: #3a3228;
+}
+.bs-popover-bottom > .popover-arrow::after,
+.bs-popover-auto[data-popper-placement^="bottom"] > .popover-arrow::after {
+    border-bottom-color: #16130f;
+}
+
+.bs-popover-start > .popover-arrow::before,
+.bs-popover-auto[data-popper-placement^="left"] > .popover-arrow::before {
+    border-left-color: #3a3228;
+}
+.bs-popover-start > .popover-arrow::after,
+.bs-popover-auto[data-popper-placement^="left"] > .popover-arrow::after {
+    border-left-color: #16130f;
+}
+
+.bs-popover-end > .popover-arrow::before,
+.bs-popover-auto[data-popper-placement^="right"] > .popover-arrow::before {
+    border-right-color: #3a3228;
+}
+.bs-popover-end > .popover-arrow::after,
+.bs-popover-auto[data-popper-placement^="right"] > .popover-arrow::after {
+    border-right-color: #16130f;
 }
 
 .sheet-kicker {
