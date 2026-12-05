@@ -221,6 +221,14 @@
         return '1 in 35';
     }
 
+    function irpg_public_uhost($uhost, $account) {
+        global $hide_hostmasks;
+        $uhost = (string)$uhost;
+        if (isset($hide_hostmasks) && !$hide_hostmasks) return $uhost;
+        $nick = ($account !== '') ? $account : '*';
+        return $nick.'!*@*';
+    }
+
     function irpg_parse_player_line($line) {
         $parts = explode("\t", trim($line));
         if (count($parts) < 32 || $parts[0] === '') return null;
@@ -243,6 +251,7 @@
             'level' => intval($parts[3]),
             'class' => $parts[4],
             'secs' => intval($parts[5]),
+            'uhost' => $parts[7],
             'online' => $parts[8],
             'idled' => intval($parts[9]),
             'x' => $parts[10],

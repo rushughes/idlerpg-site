@@ -4,6 +4,7 @@
     header("Pragma: no-cache"); 
 
     include("config.php");
+    include("commonfunctions.php");
 
     $_GET['player'] = substr($_GET['player'],0,30);
 
@@ -45,7 +46,7 @@
     }
     fclose($file);
     echo "<?xml version=\"1.0\"?>";
-    $uhost = "redacted";
+    $uhost = irpg_public_uhost($uhost, $user);
 ?>
 
 <player>
@@ -54,7 +55,7 @@
     <level><?php print $level?></level>
     <class><?php print $class?></class>
     <ttl><?php print $secs?></ttl>
-    <userhost><?php print $uhost?></userhost>
+    <userhost><?php print htmlspecialchars($uhost)?></userhost>
     <online><?php print $online?></online>
     <totalidled><?php print $idled?></totalidled>
     <xpos><?php print $x?></xpos>

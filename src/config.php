@@ -47,4 +47,7 @@ $mapy = 500;
 // size of crosses for players and items on world map
 $crosssize = 3;
 
+// When true, public pages keep the userhost field but replace ident and host with *.
+$hide_hostmasks = false;
+
 ?>

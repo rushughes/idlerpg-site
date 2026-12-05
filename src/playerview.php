@@ -45,6 +45,7 @@
           <summary>Account</summary>
           <p>
             <?php if ($player['isadmin']) { ?>Admin<br><?php } ?>
+            Host <?php echo htmlentities(irpg_public_uhost($player['uhost'], $user)); ?><br>
             Idled <?php echo duration($player['idled']); ?><br>
             Position [<?php echo htmlentities($player['x']); ?>,<?php echo htmlentities($player['y']); ?>]<br>
             Created <?php echo date("D M j H:i:s Y", $player['created']); ?><br>

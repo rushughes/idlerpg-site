@@ -218,7 +218,7 @@
            "        <td>".($isadmin?"Yes":"No")."</td>\n".
            "        <td nowrap>$class</td>\n".
            "        <td nowrap>".duration($secs)."</td>\n".
-           "        <td nowrap>$uhost</td>\n".
+           "        <td nowrap>".htmlspecialchars(irpg_public_uhost($uhost,$user))."</td>\n".
            "        <td>".(($online == 1) ? "Yes" : "No")."</td>\n".
            "        <td nowrap>".duration($idled)."</td>\n".
            "        <td nowrap>$x</td>\n".

@@ -44,7 +44,7 @@
                      $item['weapon'],
                     ) = explode("\t",trim($line));
                 echo join("\t",
-                          array($user,$level,$class,$secs,$uhost,$online,$idled,
+                          array($user,$level,$class,$secs,irpg_public_uhost($uhost,$user),$online,$idled,
                                 $pen['mesg'],
                                 $pen['nick'],
                                 $pen['part'],
@@ -94,7 +94,7 @@
              $item['weapon'],
             ) = explode("\t",trim($line));
         echo join("\t",
-             array($user,$level,$class,$secs,$uhost,$online,$idled,
+             array($user,$level,$class,$secs,irpg_public_uhost($uhost,$user),$online,$idled,
              $pen['mesg'],
              $pen['nick'],
              $pen['part'],
