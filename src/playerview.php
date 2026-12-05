@@ -110,7 +110,12 @@
 <?php
     foreach ($shown as $line) {
         $kind = irpg_log_kind($line, $user);
-        echo "      <p class=\"log-line log-$kind\">".htmlentities($line)."</p>\n";
+        $fight = irpg_parse_fight($line);
+        echo "      <p class=\"log-line log-$kind\">".htmlentities($line);
+        if ($fight) {
+            echo " <a class=\"log-watch\" href=\"".htmlentities(irpg_fight_url($fight))."\">Watch</a>";
+        }
+        echo "</p>\n";
     }
     if (!$showall && count($log) > count($shown)) {
         $href = "playerview.php?".http_build_query(array('player' => $user, 'allmods' => 1));

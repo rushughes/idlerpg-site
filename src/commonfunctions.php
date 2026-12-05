@@ -354,4 +354,181 @@
         }
         return 'note';
     }
+
+    function irpg_nick_pattern() {
+        return '[A-Za-z0-9_\\[\\]\\\\`^{}|-]{1,30}';
+    }
+
+    function irpg_parse_clock_seconds($text) {
+        if (!preg_match('/^(\d+) days?, (\d{2}):(\d{2}):(\d{2})$/', $text, $m)) return null;
+        $hours = intval($m[2]);
+        $mins = intval($m[3]);
+        $secs = intval($m[4]);
+        if ($hours > 23 || $mins > 59 || $secs > 59) return null;
+        return intval($m[1]) * 86400 + $hours * 3600 + $mins * 60 + $secs;
+    }
+
+    function irpg_fight_side_label($names) {
+        if (count($names) === 1) return $names[0];
+        return $names[0].', '.$names[1].', and '.$names[2];
+    }
+
+    function irpg_fight_names($raw, $count) {
+        $raw = trim((string)$raw);
+        $nick = irpg_nick_pattern();
+        if ($count === 1) {
+            if (!preg_match('/^'.$nick.'$/', $raw)) return null;
+            return array($raw);
+        }
+        if (!preg_match('/^('.$nick.'), ('.$nick.'), and ('.$nick.')$/', $raw, $m)) return null;
+        return array($m[1], $m[2], $m[3]);
+    }
+
+    function irpg_fight_uint($raw, $max) {
+        if (!is_string($raw) && !is_int($raw)) return null;
+        $raw = (string)$raw;
+        if ($raw === '' || !ctype_digit($raw)) return null;
+        $n = intval($raw);
+        if ($n > $max) return null;
+        return $n;
+    }
+
+    function irpg_parse_fight($line) {
+        $line = trim((string)$line);
+        if (preg_match('/^\[.*?\]\s*(.+)$/', $line, $stamp)) $line = $stamp[1];
+        $nick = irpg_nick_pattern();
+        $roll = '(\d+)\/(\d+)';
+        $dur = '(\d+ days?, \d{2}:\d{2}:\d{2})';
+        $kind = '';
+        $result = '';
+        $challengers = array();
+        $opponents = array();
+        $cRoll = $cPower = $oRoll = $oPower = 0;
+        $clockText = '';
+        $dirText = '';
+        $who = '';
+
+        $duel = '/^('.$nick.') \['.$roll.'\] has challenged ('.$nick.') \['.$roll.'\] in combat and (won|lost)! '.$dur.' is (added to|removed from) ('.$nick.')\'s clock\.$/';
+        $grid = '/^('.$nick.') \['.$roll.'\] has come upon ('.$nick.') \['.$roll.'\] and (been defeated|taken them) in combat! '.$dur.' is (added to|removed from) ('.$nick.')\'s clock\.$/';
+        $team = '/^('.$nick.'), ('.$nick.'), and ('.$nick.') \['.$roll.'\] have team battled ('.$nick.'), ('.$nick.'), and ('.$nick.') \['.$roll.'\] and (won|lost)! '.$dur.' is (added to|removed from) their clocks\.$/';
+
+        if (preg_match($duel, $line, $m)) {
+            $kind = 'duel';
+            $challengers = array($m[1]);
+            $cRoll = intval($m[2]);
+            $cPower = intval($m[3]);
+            $opponents = array($m[4]);
+            $oRoll = intval($m[5]);
+            $oPower = intval($m[6]);
+            $result = $m[7];
+            $clockText = $m[8];
+            $dirText = $m[9];
+            $who = $m[10];
+        } elseif (preg_match($grid, $line, $m)) {
+            $kind = 'duel';
+            $challengers = array($m[1]);
+            $cRoll = intval($m[2]);
+            $cPower = intval($m[3]);
+            $opponents = array($m[4]);
+            $oRoll = intval($m[5]);
+            $oPower = intval($m[6]);
+            $result = ($m[7] === 'taken them') ? 'won' : 'lost';
+            $clockText = $m[8];
+            $dirText = $m[9];
+            $who = $m[10];
+        } elseif (preg_match($team, $line, $m)) {
+            $kind = 'team';
+            $challengers = array($m[1], $m[2], $m[3]);
+            $cRoll = intval($m[4]);
+            $cPower = intval($m[5]);
+            $opponents = array($m[6], $m[7], $m[8]);
+            $oRoll = intval($m[9]);
+            $oPower = intval($m[10]);
+            $result = $m[11];
+            $clockText = $m[12];
+            $dirText = $m[13];
+        } else {
+            return null;
+        }
+
+        $clock = irpg_parse_clock_seconds($clockText);
+        if ($clock === null) return null;
+        $dir = ($dirText === 'added to') ? 'add' : 'remove';
+        if ($result === 'won' && $dir !== 'remove') return null;
+        if ($result === 'lost' && $dir !== 'add') return null;
+        if ($cRoll > $cPower || $oRoll > $oPower) return null;
+        if ($kind === 'duel' && $who !== $challengers[0]) return null;
+
+        return array(
+            'kind' => $kind,
+            'challengers' => $challengers,
+            'c_roll' => $cRoll,
+            'c_power' => $cPower,
+            'opponents' => $opponents,
+            'o_roll' => $oRoll,
+            'o_power' => $oPower,
+            'result' => $result,
+            'clock' => $clock,
+            'dir' => $dir,
+            'who' => $who,
+        );
+    }
+
+    function irpg_fight_url($fight) {
+        $q = array(
+            'kind' => $fight['kind'],
+            'c' => irpg_fight_side_label($fight['challengers']),
+            'cr' => $fight['c_roll'],
+            'cp' => $fight['c_power'],
+            'o' => irpg_fight_side_label($fight['opponents']),
+            'or' => $fight['o_roll'],
+            'op' => $fight['o_power'],
+            'result' => $fight['result'],
+            'clock' => $fight['clock'],
+            'dir' => $fight['dir'],
+        );
+        if ($fight['kind'] === 'duel') $q['who'] = $fight['who'];
+        return 'fight.php?'.http_build_query($q);
+    }
+
+    function irpg_fight_from_query($get) {
+        $kind = isset($get['kind']) ? (string)$get['kind'] : '';
+        if ($kind !== 'duel' && $kind !== 'team') return null;
+        $count = ($kind === 'team') ? 3 : 1;
+        $challengers = irpg_fight_names(isset($get['c']) ? $get['c'] : '', $count);
+        $opponents = irpg_fight_names(isset($get['o']) ? $get['o'] : '', $count);
+        if (!$challengers || !$opponents) return null;
+        $cap = 1000000;
+        $cRoll = irpg_fight_uint(isset($get['cr']) ? $get['cr'] : '', $cap);
+        $cPower = irpg_fight_uint(isset($get['cp']) ? $get['cp'] : '', $cap);
+        $oRoll = irpg_fight_uint(isset($get['or']) ? $get['or'] : '', $cap);
+        $oPower = irpg_fight_uint(isset($get['op']) ? $get['op'] : '', $cap);
+        $clock = irpg_fight_uint(isset($get['clock']) ? $get['clock'] : '', 86400 * 365 * 10);
+        if ($cRoll === null || $cPower === null || $oRoll === null || $oPower === null || $clock === null) return null;
+        if ($cRoll > $cPower || $oRoll > $oPower) return null;
+        $result = isset($get['result']) ? (string)$get['result'] : '';
+        $dir = isset($get['dir']) ? (string)$get['dir'] : '';
+        if ($result !== 'won' && $result !== 'lost') return null;
+        if ($dir !== 'add' && $dir !== 'remove') return null;
+        if ($result === 'won' && $dir !== 'remove') return null;
+        if ($result === 'lost' && $dir !== 'add') return null;
+        $who = '';
+        if ($kind === 'duel') {
+            $who = isset($get['who']) ? (string)$get['who'] : '';
+            if ($who !== $challengers[0]) return null;
+        }
+        return array(
+            'kind' => $kind,
+            'challengers' => $challengers,
+            'c_roll' => $cRoll,
+            'c_power' => $cPower,
+            'opponents' => $opponents,
+            'o_roll' => $oRoll,
+            'o_power' => $oPower,
+            'result' => $result,
+            'clock' => $clock,
+            'dir' => $dir,
+            'who' => $who,
+        );
+    }
 ?>
